@@ -198,3 +198,12 @@
     sl.addEventListener('scroll',upd,{passive:true});addEventListener('resize',upd);upd();
   }
 }
+
+// Home newsletter
+document.querySelectorAll('.nl-form').forEach(f=>f.addEventListener('submit',e=>{
+  e.preventDefault();
+  const inp=f.querySelector('input[type=email]');
+  if(!inp.value||!inp.checkValidity()){f.classList.add('err');inp.focus();return}
+  f.classList.remove('err');
+  f.innerHTML='<p class="nl-msg">Thanks — you\'re subscribed! Look out for Kortex updates in your inbox.</p>';
+}));
