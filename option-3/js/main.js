@@ -1,0 +1,200 @@
+{
+  // Header shadow on scroll
+  const header = document.querySelector('.site-header');
+  const onScroll = () => header && header.classList.toggle('scrolled', scrollY > 8);
+  addEventListener('scroll', onScroll, { passive: true });
+  onScroll();
+
+  // Mobile navigation
+  const mnav = document.getElementById('mnav');
+  document.getElementById('menuBtn')?.addEventListener('click', () => mnav.classList.add('open'));
+  document.getElementById('mnavClose')?.addEventListener('click', () => mnav.classList.remove('open'));
+  mnav?.querySelectorAll('a').forEach(a => a.addEventListener('click', () => mnav.classList.remove('open')));
+
+  // Reveal on scroll (also triggers bar charts inside revealed blocks)
+  const rvObs = new IntersectionObserver(entries => entries.forEach(e => {
+    if (!e.isIntersecting) return;
+    e.target.classList.add('in');
+    rvObs.unobserve(e.target);
+  }), { threshold: .15 });
+  document.querySelectorAll('.rv').forEach(el => rvObs.observe(el));
+
+  // Solutions page: side navigation scroll-spy
+  const sideLinks = [...document.querySelectorAll('.side-nav>a[href^="#"]')];
+  if (sideLinks.length) {
+    const spy = new IntersectionObserver(entries => entries.forEach(e => {
+      if (!e.isIntersecting) return;
+      sideLinks.forEach(l => l.classList.toggle('active', l.getAttribute('href') === '#' + e.target.id));
+    }), { rootMargin: '-40% 0px -55% 0px' });
+    sideLinks.forEach(l => { const t = document.querySelector(l.getAttribute('href')); t && spy.observe(t); });
+  }
+
+  // Partners page: audience filter
+  const filterBtns = document.querySelectorAll('.filter button');
+  filterBtns.forEach(btn => btn.addEventListener('click', () => {
+    filterBtns.forEach(b => b.classList.toggle('on', b === btn));
+    const f = btn.dataset.f;
+    document.querySelectorAll('.path[data-group]').forEach(p => p.classList.toggle('hide', f !== 'all' && p.dataset.group !== f));
+  }));
+
+  // FAQ accordion
+  document.querySelectorAll('.faq-q').forEach(q => q.addEventListener('click', () => {
+    const item = q.parentElement, open = item.classList.contains('open');
+    document.querySelectorAll('.faq-item').forEach(i => { i.classList.remove('open'); i.querySelector('.faq-q').setAttribute('aria-expanded', 'false'); });
+    if (!open) { item.classList.add('open'); q.setAttribute('aria-expanded', 'true'); }
+  }));
+
+  // Contact form: preselect enquiry type from ?type=..., then open email app on submit
+  const form = document.getElementById('contactForm');
+  if (form) {
+    const type = new URLSearchParams(location.search).get('type');
+    if (type) { const r = form.querySelector(`input[name="type"][value="${CSS.escape(type)}"]`); if (r) r.checked = true; }
+    form.addEventListener('submit', e => {
+      e.preventDefault();
+      const f = new FormData(form);
+      const body = `Name: ${f.get('name')}\nEmail: ${f.get('email')}\nPhone: ${f.get('phone')}\nEnquiry: ${f.get('type')}\n\n${f.get('message') || ''}`;
+      location.href = `mailto:${form.dataset.mail || 'support.ind@kortexdata.in'}?subject=${encodeURIComponent('Kortex enquiry: ' + f.get('type'))}&body=${encodeURIComponent(body)}`;
+      document.getElementById('formNote').textContent = 'Opening your email app with your message…';
+    });
+  }
+
+  // Newsletter (front-end only)
+  document.querySelectorAll('.f-news form').forEach(f => f.addEventListener('submit', e => {
+    e.preventDefault();
+    f.outerHTML = '<p style="color:#fcd435;margin:0">Thanks — you\'re subscribed.</p>';
+  }));
+
+  // Footer year
+  document.querySelectorAll('[data-year]').forEach(el => el.textContent = new Date().getFullYear());
+}
+
+// Home (Torus layout): slider arrows, tabs, newsletter
+{
+  const sl = document.getElementById('thSlider');
+  if (sl) {
+    const prev = document.getElementById('thPrev'), next = document.getElementById('thNext');
+    const step = () => sl.querySelector('.th-card').offsetWidth + 20;
+    prev.addEventListener('click', () => sl.scrollBy({ left: -step(), behavior: 'smooth' }));
+    next.addEventListener('click', () => sl.scrollBy({ left: step(), behavior: 'smooth' }));
+    const upd = () => { prev.disabled = sl.scrollLeft < 5; next.disabled = sl.scrollLeft + sl.clientWidth >= sl.scrollWidth - 5; };
+    sl.addEventListener('scroll', upd, { passive: true }); addEventListener('resize', upd); upd();
+  }
+  document.querySelectorAll('.th-tabs button').forEach(b => b.addEventListener('click', () => {
+    document.querySelectorAll('.th-tabs button').forEach(x => x.classList.toggle('on', x === b));
+    document.querySelectorAll('.th-panel').forEach(p => p.classList.toggle('on', p.id === b.dataset.t));
+  }));
+  document.querySelectorAll('.th-sub').forEach(f => f.addEventListener('submit', e => {
+    e.preventDefault(); f.outerHTML = '<p style="color:#fff;font-weight:500;margin:0">Thanks — you\'re subscribed!</p>';
+  }));
+}
+
+// Services page: side nav scroll-spy
+{
+  const links=[...document.querySelectorAll('.sv-nav>a')];
+  if(links.length){
+    const spy=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting)links.forEach(l=>l.classList.toggle('active',l.getAttribute('href')==='#'+e.target.id))}),{rootMargin:'-40% 0px -55% 0px'});
+    links.forEach(l=>{const t=document.querySelector(l.getAttribute('href'));t&&spy.observe(t)});
+  }
+}
+
+// Partners page: path filter
+{
+  const bs=document.querySelectorAll('.pt-filter button');
+  bs.forEach(b=>b.addEventListener('click',()=>{
+    bs.forEach(x=>x.classList.toggle('on',x===b));
+    document.querySelectorAll('.pt-path').forEach(p=>p.classList.toggle('hide',b.dataset.f!=='all'&&p.dataset.group!==b.dataset.f));
+  }));
+}
+
+// Home hero slider: autoplay, dots, arrows, swipe, keyboard, pause on hover
+{
+  const box=document.getElementById('hs');
+  if(box){
+    const slides=[...box.querySelectorAll('.hs-slide')], dots=[...box.querySelectorAll('.hs-dots button')];
+    const DUR=6000; box.style.setProperty('--hs-dur',DUR+'ms');
+    let i=0, t=null, left=DUR, started=0;
+    const go=n=>{
+      i=(n+slides.length)%slides.length;
+      slides.forEach((s,k)=>{s.classList.toggle('on',k===i);s.setAttribute('aria-hidden',k!==i)});
+      dots.forEach((d,k)=>{d.classList.remove('on');void d.offsetWidth;d.classList.toggle('on',k===i);d.setAttribute('aria-selected',k===i)});
+      schedule(DUR);
+    };
+    const schedule=ms=>{clearTimeout(t);left=ms;started=Date.now();if(!box.classList.contains('paused'))t=setTimeout(()=>go(i+1),ms)};
+    dots.forEach((d,k)=>d.addEventListener('click',()=>go(k)));
+    box.querySelector('.hs-prev').addEventListener('click',()=>go(i-1));
+    box.querySelector('.hs-next').addEventListener('click',()=>go(i+1));
+    box.addEventListener('mouseenter',()=>{box.classList.add('paused');clearTimeout(t);left-=Date.now()-started});
+    box.addEventListener('mouseleave',()=>{box.classList.remove('paused');schedule(Math.max(left,800))});
+    box.tabIndex=0;
+    box.addEventListener('keydown',e=>{if(e.key==='ArrowRight')go(i+1);if(e.key==='ArrowLeft')go(i-1)});
+    let x0=null;
+    box.addEventListener('touchstart',e=>{x0=e.touches[0].clientX},{passive:true});
+    box.addEventListener('touchend',e=>{if(x0===null)return;const dx=e.changedTouches[0].clientX-x0;if(Math.abs(dx)>40)go(dx<0?i+1:i-1);x0=null});
+    document.addEventListener('visibilitychange',()=>{if(document.hidden)clearTimeout(t);else schedule(DUR)});
+    go(0);
+  }
+}
+
+// Home full-width slider
+{
+  const fs=document.getElementById('fs');
+  if(fs){
+    const track=fs.querySelector('.fs-track'), slides=[...fs.querySelectorAll('.fs-slide')], tabs=[...fs.querySelectorAll('.fs-tabs button')];
+    const DUR=6500; fs.style.setProperty('--fs-dur',DUR+'ms');
+    let i=0,t=null,left=DUR,st=0;
+    const sched=ms=>{clearTimeout(t);left=ms;st=Date.now();if(!fs.classList.contains('paused'))t=setTimeout(()=>go(i+1),ms)};
+    const go=n=>{
+      i=(n+slides.length)%slides.length;
+      track.style.transform=`translateX(-${i*100}%)`;
+      slides.forEach((s,k)=>{s.classList.toggle('on',k===i);s.setAttribute('aria-hidden',k!==i);s.querySelectorAll('a').forEach(a=>a.tabIndex=k===i?0:-1)});
+      tabs.forEach((b,k)=>{b.classList.remove('on');void b.offsetWidth;b.classList.toggle('on',k===i);b.setAttribute('aria-selected',k===i)});
+      sched(DUR);
+    };
+    tabs.forEach((b,k)=>b.addEventListener('click',()=>go(k)));
+    fs.querySelector('.fs-prev').addEventListener('click',()=>go(i-1));
+    fs.querySelector('.fs-next').addEventListener('click',()=>go(i+1));
+    fs.addEventListener('mouseenter',()=>{fs.classList.add('paused');clearTimeout(t);left-=Date.now()-st});
+    fs.addEventListener('mouseleave',()=>{fs.classList.remove('paused');sched(Math.max(left,800))});
+    document.addEventListener('keydown',e=>{if(document.activeElement&&/INPUT|TEXTAREA|SELECT/.test(document.activeElement.tagName))return;const r=fs.getBoundingClientRect();if(r.bottom<0)return;if(e.key==='ArrowRight')go(i+1);if(e.key==='ArrowLeft')go(i-1)});
+    let x0=null;
+    fs.addEventListener('touchstart',e=>{x0=e.touches[0].clientX},{passive:true});
+    fs.addEventListener('touchend',e=>{if(x0===null)return;const dx=e.changedTouches[0].clientX-x0;if(Math.abs(dx)>40)go(dx<0?i+1:i-1);x0=null});
+    document.addEventListener('visibilitychange',()=>{if(document.hidden)clearTimeout(t);else sched(DUR)});
+    go(0);
+  }
+}
+
+// Solutions option 2: tabbed explorer
+{
+  const tabs=[...document.querySelectorAll('.sx-tab')];
+  if(tabs.length){
+    const show=id=>{tabs.forEach(t=>{const on=t.dataset.t===id;t.classList.toggle('on',on);t.setAttribute('aria-selected',on)});document.querySelectorAll('.sx-panel').forEach(p=>p.classList.toggle('on',p.id===id))};
+    tabs.forEach(t=>t.addEventListener('click',()=>{show(t.dataset.t);if(innerWidth<1024)t.scrollIntoView({behavior:'smooth',inline:'center',block:'nearest'})}));
+    document.querySelectorAll('[data-go]').forEach(a=>a.addEventListener('click',()=>show(a.dataset.go)));
+    const h=location.hash.replace('#','');if(h&&document.getElementById('sx-'+h)){show('sx-'+h);setTimeout(()=>document.getElementById('sx').scrollIntoView({block:'start'}),60)}
+  }
+}
+
+// Services option 2: accordion + overview cards
+{
+  const items=[...document.querySelectorAll('.s2-item')];
+  if(items.length){
+    const open=(el,scroll)=>{items.forEach(x=>{const on=x===el;x.classList.toggle('open',on);x.querySelector('.s2-q').setAttribute('aria-expanded',on)});if(scroll)setTimeout(()=>el.scrollIntoView({behavior:'smooth',block:'start'}),500)};
+    items.forEach(x=>x.querySelector('.s2-q').addEventListener('click',()=>{x.classList.contains('open')?(x.classList.remove('open'),x.querySelector('.s2-q').setAttribute('aria-expanded',false)):open(x)}));
+    document.querySelectorAll('[data-open]').forEach(a=>a.addEventListener('click',e=>{e.preventDefault();open(document.getElementById(a.dataset.open),true)}));
+    const h=location.hash.replace('#','');const tgt=h&&(document.getElementById('s2-'+h)||document.getElementById(h));if(tgt&&tgt.classList.contains('s2-item'))open(tgt,true);
+  }
+}
+
+// Home: Our solutions slider arrows
+{
+  const sl=document.getElementById('hsol');
+  if(sl){
+    const prev=document.querySelector('.hsol-prev'), next=document.querySelector('.hsol-next');
+    const step=()=>{const c=sl.querySelector('.tile');return c?c.offsetWidth+14:300};
+    prev.addEventListener('click',()=>sl.scrollBy({left:-step(),behavior:'smooth'}));
+    next.addEventListener('click',()=>sl.scrollBy({left:step(),behavior:'smooth'}));
+    const upd=()=>{prev.disabled=sl.scrollLeft<5;next.disabled=sl.scrollLeft+sl.clientWidth>=sl.scrollWidth-5};
+    sl.addEventListener('scroll',upd,{passive:true});addEventListener('resize',upd);upd();
+  }
+}
