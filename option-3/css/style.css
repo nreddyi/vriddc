@@ -1707,3 +1707,4 @@ p{margin-bottom:16px}
 @media (max-width:1024px){.nl-box{grid-template-columns:1fr;gap:28px;padding:40px}}
 @media (max-width:640px){.nl{padding:10px 0 60px}.nl-box{padding:30px 22px;border-radius:18px}.nl-form{border-radius:18px;flex-direction:column;padding:8px}.nl-field{padding:4px 10px}.nl-form .bn-btn{width:100%}.bento-home.fs-home .f-top{grid-template-columns:1fr 1fr}}
 .nl{padding-bottom:0}.bento-home.fs-home .footer{margin-top:70px}@media (max-width:640px){.nl{padding-bottom:0}.bento-home.fs-home .footer{margin-top:50px}}
+/* newsletter: equal space above & below */.nl{padding:64px 0!important}.bento-home.fs-home .footer{margin-top:0!important}@media (max-width:640px){.nl{padding:44px 0!important}}
