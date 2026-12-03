@@ -1767,3 +1767,9 @@ p{margin-bottom:16px}
 .bento-home .ab-hero .ab-crumbs{order:2;margin-bottom:14px}
 .bento-home .ab-hero h1{order:3;font-size:clamp(28px,2.9vw,44px);line-height:1.18;max-width:620px;letter-spacing:-.03em}
 @media (max-width:760px){.bento-home .ab-hero h1{font-size:27px;max-width:340px}}
+/* Home banner slide 1: longer headline + three CTAs */
+.fs-copy.fs-copy-main>*{max-width:720px}
+.fs-copy.fs-copy-main p{max-width:600px}
+.fs-copy-main .bn-actions{flex-wrap:wrap;gap:12px}
+#contactForm{scroll-margin-top:110px}
+@media (max-width:760px){.fs-copy-main .bn-actions{gap:10px}.fs-copy-main .bn-btn{height:44px;padding:0 18px;font-size:14px}}
