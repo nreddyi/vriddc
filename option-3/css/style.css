@@ -1718,3 +1718,12 @@ p{margin-bottom:16px}
 .fs-nav .fs-arrows button:hover{background:#fff;color:var(--ink);border-color:#fff}
 .fs-nav .fs-arrows svg{width:18px;height:18px}
 @media (max-width:760px){.fs-nav{bottom:24px}.fs-nav .fs-arrows{display:flex}.fs-nav .fs-arrows button{width:44px;height:44px}.fs-copy{padding-bottom:96px}}
+/* Home slider: smaller content, vertically centred in banner (below header) */
+.fs-copy{justify-content:center;padding-top:84px;padding-bottom:0}
+.fs-copy>*{max-width:560px}
+.fs-pill{font-size:12.5px;padding:5px 12px;margin-bottom:16px}
+.fs-copy h1,.fs-copy h2{font-size:clamp(30px,3vw,46px);line-height:1.12;margin-bottom:14px}
+.fs-copy p{font-size:16px;line-height:1.6;max-width:480px;margin-bottom:24px}
+.fs-copy .bn-btn{height:44px;padding:0 20px;font-size:14px}
+@media (max-width:760px){.fs-copy{justify-content:flex-end;padding-top:100px;padding-bottom:96px}.fs-copy h1,.fs-copy h2{font-size:28px}.fs-copy p{font-size:15px}}
+.fs-copy h1,.fs-copy h2{text-wrap:balance}
