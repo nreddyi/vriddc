@@ -1792,3 +1792,7 @@ p{margin-bottom:16px}
 .ab-vm .vm-t{font-size:clamp(30px,2.8vw,42px);font-weight:500;letter-spacing:-.035em;line-height:1.1;color:var(--ink);margin:22px 0 14px}
 .ab-vm .vm-p{font-size:17px;line-height:1.75;color:#4b5565;margin:0;max-width:560px}
 @media (max-width:760px){.ab-vm .vm-t{font-size:28px}.ab-vm .vm-p{font-size:15.5px}}
+/* Bottom CTA box on inner pages: less white space above and below */
+.bento-home .bn-sec.cta-sec{padding-top:0!important;padding-bottom:0!important}
+.bento-home .cta-sec ~ .footer,.bento-home .cta-sec + .footer{margin-top:56px!important}
+.bento-home .bn-sec:has(+ .cta-sec){padding-bottom:40px!important}
