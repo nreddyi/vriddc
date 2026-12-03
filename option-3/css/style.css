@@ -1727,3 +1727,4 @@ p{margin-bottom:16px}
 .fs-copy .bn-btn{height:44px;padding:0 20px;font-size:14px}
 @media (max-width:760px){.fs-copy{justify-content:flex-end;padding-top:100px;padding-bottom:96px}.fs-copy h1,.fs-copy h2{font-size:28px}.fs-copy p{font-size:15px}}
 .fs-copy h1,.fs-copy h2{text-wrap:balance}
+/* slider main heading larger */.fs-copy h1,.fs-copy h2{font-size:clamp(36px,3.9vw,60px);line-height:1.08}.fs-copy>h1,.fs-copy>h2{max-width:680px}@media (max-width:760px){.fs-copy h1,.fs-copy h2{font-size:32px}}
