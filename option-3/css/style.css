@@ -1762,3 +1762,8 @@ p{margin-bottom:16px}
 /* Inner-page hero: shorter */
 .bento-home .bn-hero.ab-hero{padding:84px 0 76px}
 @media (max-width:760px){.bento-home .bn-hero.ab-hero{padding:68px 0 52px}}
+/* Inner-page hero order: pill, breadcrumb, heading (2 lines, smaller) */
+.bento-home .ab-hero .bn-pill{order:1;margin-bottom:14px}
+.bento-home .ab-hero .ab-crumbs{order:2;margin-bottom:14px}
+.bento-home .ab-hero h1{order:3;font-size:clamp(28px,2.9vw,44px);line-height:1.18;max-width:620px;letter-spacing:-.03em}
+@media (max-width:760px){.bento-home .ab-hero h1{font-size:27px;max-width:340px}}
