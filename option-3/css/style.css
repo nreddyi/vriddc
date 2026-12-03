@@ -1796,3 +1796,5 @@ p{margin-bottom:16px}
 .bento-home .bn-sec.cta-sec{padding-top:0!important;padding-bottom:0!important}
 .bento-home .cta-sec ~ .footer,.bento-home .cta-sec + .footer{margin-top:56px!important}
 .bento-home .bn-sec:has(+ .cta-sec){padding-bottom:40px!important}
+/* Equal space above and below the bottom CTA box */
+.bento-home main:has(> .cta-sec:last-child) ~ .footer{margin-top:40px!important}
