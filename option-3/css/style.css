@@ -1729,3 +1729,8 @@ p{margin-bottom:16px}
 .fs-copy h1,.fs-copy h2{text-wrap:balance}
 /* slider main heading larger */.fs-copy h1,.fs-copy h2{font-size:clamp(36px,3.9vw,60px);line-height:1.08}.fs-copy>h1,.fs-copy>h2{max-width:680px}@media (max-width:760px){.fs-copy h1,.fs-copy h2{font-size:32px}}
 /* slider: more line-height & slightly larger heading */.fs-copy h1,.fs-copy h2{font-size:clamp(38px,4.3vw,66px);line-height:1.1;margin-bottom:22px}.fs-copy>h1,.fs-copy>h2{max-width:740px}.fs-copy p{line-height:1.85;margin-bottom:30px;max-width:520px}.fs-pill{margin-bottom:22px}@media (max-width:760px){.fs-copy h1,.fs-copy h2{font-size:34px;margin-bottom:16px}.fs-copy p{line-height:1.75;margin-bottom:24px}}
+/* Home last grid: partner card + Ready When You Are, half and half */
+.bento-home .b3{grid-template-columns:1fr 1fr;grid-template-rows:minmax(380px,auto);grid-template-areas:"p2 cta"}
+.bento-home .b3 .t-cta{padding:44px}
+@media (max-width:1024px){.bento-home .b3{grid-template-columns:1fr 1fr;grid-template-areas:"p2 cta"}}
+@media (max-width:760px){.bento-home .b3{grid-template-columns:1fr;grid-template-areas:"p2" "cta"}.bento-home .b3 .t-cardp{min-height:320px}.bento-home .b3 .t-cta{padding:30px}}
