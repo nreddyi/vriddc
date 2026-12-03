@@ -1708,3 +1708,13 @@ p{margin-bottom:16px}
 @media (max-width:640px){.nl{padding:10px 0 60px}.nl-box{padding:30px 22px;border-radius:18px}.nl-form{border-radius:18px;flex-direction:column;padding:8px}.nl-field{padding:4px 10px}.nl-form .bn-btn{width:100%}.bento-home.fs-home .f-top{grid-template-columns:1fr 1fr}}
 .nl{padding-bottom:0}.bento-home.fs-home .footer{margin-top:70px}@media (max-width:640px){.nl{padding-bottom:0}.bento-home.fs-home .footer{margin-top:50px}}
 /* newsletter: equal space above & below */.nl{padding:64px 0!important}.bento-home.fs-home .footer{margin-top:0!important}@media (max-width:640px){.nl{padding:44px 0!important}}
+/* Home slider: no bottom strip, arrows on the banner */
+.fs-bar{display:none}
+.fs-copy{padding-bottom:90px}
+.fs-nav{position:absolute;left:0;right:0;bottom:40px;z-index:3;pointer-events:none}
+.fs-nav-in{display:flex;justify-content:flex-end}
+.fs-nav .fs-arrows{pointer-events:auto;display:flex;gap:10px}
+.fs-nav .fs-arrows button{width:52px;height:52px;border-radius:50%;border:1px solid rgba(255,255,255,.35);background:rgba(255,255,255,.1);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);color:#fff;display:grid;place-items:center;transition:background .25s,color .25s,border-color .25s}
+.fs-nav .fs-arrows button:hover{background:#fff;color:var(--ink);border-color:#fff}
+.fs-nav .fs-arrows svg{width:18px;height:18px}
+@media (max-width:760px){.fs-nav{bottom:24px}.fs-nav .fs-arrows{display:flex}.fs-nav .fs-arrows button{width:44px;height:44px}.fs-copy{padding-bottom:96px}}
