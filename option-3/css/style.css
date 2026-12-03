@@ -1742,3 +1742,20 @@ p{margin-bottom:16px}
 .bento-home .ab-hero p{font-size:16.5px;line-height:1.75;max-width:720px;margin-bottom:0}
 .bento-home .ab-hero .bn-actions{margin-top:24px}
 @media (max-width:760px){.bento-home .bn-hero.ab-hero{padding:110px 0 44px}.bento-home .ab-hero h1{font-size:32px}.bento-home .ab-hero p{font-size:15.5px}}
+/* Inner-page hero: full photo background, breadcrumb + pill + heading only */
+.bento-home .bn-hero.ab-hero{padding:150px 0 96px;background:#0b1430;margin-bottom:40px}
+.bento-home .ab-hero .bn-hero-bg .g1,.bento-home .ab-hero .bn-hero-bg .g2,.bento-home .ab-hero .bn-hero-bg .grid{display:none}
+.bento-home .ab-hero .bn-hero-bg .ph{inset:0;height:auto;opacity:1;filter:none;mask-image:none;-webkit-mask-image:none;background-size:cover;background-position:center 55%;transform:scale(1.04);animation:abZoom 18s ease-out forwards}
+.bento-home .ab-hero .bn-hero-bg::after{content:"";position:absolute;inset:0;z-index:1;background:linear-gradient(180deg,rgba(9,16,40,.55) 0%,rgba(9,16,40,.62) 55%,rgba(9,16,40,.8) 100%),radial-gradient(ellipse at 50% 60%,rgba(9,16,40,0) 0%,rgba(9,16,40,.35) 100%)}
+@keyframes abZoom{from{transform:scale(1.1)}to{transform:scale(1.02)}}
+
+.bento-home .ab-hero h1{background:none;-webkit-background-clip:border-box;background-clip:border-box;color:#fff;margin-bottom:0;text-shadow:0 2px 24px rgba(0,0,0,.25)}
+.bento-home .ab-hero .ab-crumbs a,.bento-home .ab-hero .ab-crumbs span{color:rgba(255,255,255,.7)}
+.bento-home .ab-hero .ab-crumbs [aria-current]{color:#fff}
+.bento-home .ab-hero .ab-crumbs a:hover{color:#fcd435}
+.bento-home .ab-hero .bn-pill{background:rgba(255,255,255,.12);color:#fff;border:1px solid rgba(255,255,255,.28);box-shadow:none;backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px)}
+@media (max-width:760px){.bento-home .bn-hero.ab-hero{padding:120px 0 64px}}
+@media (prefers-reduced-motion:reduce){.bento-home .ab-hero .bn-hero-bg .ph{animation:none}}
+.bento-home .ab-hero::before,.bento-home .ab-hero::after{display:none}
+.bento-home .ab-hero h1{max-width:1100px}
+.bento-home .ct-hero .bn-hero-bg .ph{background-image:url("../../images/hero.webp");background-position:center 40%}
