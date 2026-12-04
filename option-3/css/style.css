@@ -1829,3 +1829,13 @@ p{margin-bottom:16px}
 @media (max-width:1024px){.gc-grid{grid-template-columns:1fr;gap:40px}.gc-form{position:static}}
 @media (max-width:760px){.gc-copy{padding:28px 24px 30px}.gc-copy .sx-cols{grid-template-columns:1fr}.gc-copy>p{font-size:15.5px}.gc-f{padding:12px 16px 8px}}
 .gc-copy .sl-target{flex-wrap:wrap;row-gap:4px}.gc-copy .sl-target span{flex:1 1 140px}
+/* GCC page polish: form card with shadow, 12–18 target from the left edge */
+.gc-form{background:#fff;border-radius:28px;padding:44px 44px 40px;box-shadow:0 30px 70px -28px rgba(11,20,48,.28),0 10px 28px -14px rgba(11,20,48,.12);border:1px solid #eceef3}
+.gc-form h2{font-size:clamp(28px,2.3vw,38px)}
+.gc-f{border-radius:10px 10px 0 0}
+.gc-target{margin-top:30px;padding-top:26px;border-top:1px solid #e1e4ea}
+.gc-target .sl-target{margin-top:0;justify-content:flex-start;align-items:center;gap:16px;flex-wrap:nowrap}
+.gc-target .sl-target b{font-size:48px}
+.gc-target .sl-target span{flex:0 1 auto;font-size:15px;color:#4b5565;max-width:none}
+.gc-sec{padding-bottom:80px}
+@media (max-width:760px){.gc-form{padding:30px 22px 28px;border-radius:22px}.gc-target .sl-target{flex-wrap:wrap}.gc-target .sl-target b{font-size:38px}}
