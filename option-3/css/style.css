@@ -1865,3 +1865,5 @@ p{margin-bottom:16px}
 .gc-copy>p{font-size:16px;line-height:1.75;margin-bottom:22px}
 .gc-left{top:100px}
 @media (max-width:1024px){.gc-img{aspect-ratio:16/9}}
+.bento-home .bn-hero.ab-hero:has(+ .hub-sec){margin-bottom:0}
+.bento-home .ab-hero + .hub-sec{margin-top:0;padding-top:80px}
