@@ -1849,3 +1849,8 @@ p{margin-bottom:16px}
 /* GCC page: smaller gap above footer */
 .bento-home .bn-sec.gc-sec{padding-bottom:0!important}
 .bento-home main:has(> .gc-sec:last-child) ~ .footer{margin-top:60px!important}
+/* GCC page: no 12–18 line; photo grows so the card still matches the form height */
+.gc-img{flex:1 1 auto;aspect-ratio:auto;min-height:340px}
+.gc-copy{flex:0 0 auto}
+.gc-copy .sx-cols{margin-bottom:0}
+@media (max-width:1024px){.gc-img{aspect-ratio:16/9;min-height:0;flex:none}}
