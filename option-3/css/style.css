@@ -1798,3 +1798,34 @@ p{margin-bottom:16px}
 .bento-home .bn-sec:has(+ .cta-sec){padding-bottom:40px!important}
 /* Equal space above and below the bottom CTA box */
 .bento-home main:has(> .cta-sec:last-child) ~ .footer{margin-top:40px!important}
+/* GCC Connect page */
+.gc-grid{display:grid;grid-template-columns:minmax(0,1.12fr) minmax(0,1fr);gap:48px;align-items:start}
+.gc-left{background:#f3f4f6;border-radius:28px;overflow:hidden}
+.gc-img{position:relative;margin:0;aspect-ratio:16/9;overflow:hidden}
+.gc-img img{width:100%;height:100%;object-fit:cover;display:block}
+.gc-tag{position:absolute;left:22px;top:22px;display:inline-flex;align-items:center;gap:10px;background:#fff;border-radius:999px;padding:9px 18px;font-size:15px;color:var(--ink)}
+.gc-tag svg{width:18px;height:18px;fill:none;stroke:#2c3c8c;stroke-width:1.6}
+.gc-copy{padding:40px 44px 44px}
+.gc-copy h2{font-size:clamp(30px,2.8vw,44px);letter-spacing:-.035em;line-height:1.08;font-weight:500;margin:0 0 18px;color:var(--ink)}
+.gc-copy>p{font-size:17px;line-height:1.85;color:#4b5565;margin:0 0 28px}
+.gc-copy .sx-cols{grid-template-columns:1fr 1fr}
+.gc-form{position:sticky;top:110px}
+.gc-form h2{font-size:clamp(30px,2.6vw,42px);letter-spacing:-.03em;line-height:1.1;font-weight:500;margin:0 0 16px;color:var(--ink)}
+.gc-lead{font-size:16.5px;line-height:1.7;color:#4b5565;margin:0 0 30px}
+.gc-req{font-size:15.5px;color:var(--ink);margin:0 0 16px}
+.gc-f{display:block;position:relative;background:#f1f2f4;border-bottom:1.5px solid #4a5468;margin:0 0 22px;padding:14px 22px 10px;cursor:text;transition:border-color .2s,background .2s}
+.gc-f>span{display:block;font-size:13.5px;color:#2b3242;margin-bottom:4px}
+.gc-f input,.gc-f select,.gc-f textarea{display:block;width:100%;border:0;background:transparent;font:inherit;font-size:16px;color:var(--ink);padding:4px 0;outline:none;min-height:26px}
+.gc-f textarea{resize:vertical;min-height:52px}
+.gc-f:focus-within{border-bottom-color:#2c3c8c;background:#eceef3}
+.gc-f.err{border-bottom-color:#d93636}
+.gc-sel select{appearance:none;-webkit-appearance:none;cursor:pointer;padding-right:28px}
+.gc-sel::after{content:"";position:absolute;right:22px;top:50%;border:5px solid transparent;border-top:6px solid #111;margin-top:2px;pointer-events:none}
+.gc-chk{display:flex;align-items:center;gap:14px;margin:8px 0 28px;font-size:15.5px;color:var(--ink);cursor:pointer}
+.gc-chk input{width:19px;height:19px;accent-color:#0b1430;margin:0}
+.gc-btn{background:#0b1430;color:#fff;border:0;border-radius:8px;padding:16px 28px;font:inherit;font-weight:600;font-size:15px;letter-spacing:.06em;text-transform:uppercase;cursor:pointer;transition:background .2s}
+.gc-btn:hover{background:#1f2c66}
+.gc-note{margin:14px 0 0;font-size:14.5px;color:#4b5565;min-height:1em}
+@media (max-width:1024px){.gc-grid{grid-template-columns:1fr;gap:40px}.gc-form{position:static}}
+@media (max-width:760px){.gc-copy{padding:28px 24px 30px}.gc-copy .sx-cols{grid-template-columns:1fr}.gc-copy>p{font-size:15.5px}.gc-f{padding:12px 16px 8px}}
+.gc-copy .sl-target{flex-wrap:wrap;row-gap:4px}.gc-copy .sl-target span{flex:1 1 140px}

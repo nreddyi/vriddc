@@ -207,3 +207,20 @@ document.querySelectorAll('.nl-form').forEach(f=>f.addEventListener('submit',e=>
   f.classList.remove('err');
   f.innerHTML='<p class="nl-msg">Thanks — you\'re subscribed! Look out for Kortex updates in your inbox.</p>';
 }));
+
+// GCC Connect form: check required fields, then open email app with the details
+(function(){
+  const g=document.getElementById('gccForm'); if(!g) return;
+  g.addEventListener('submit',e=>{
+    e.preventDefault();
+    let bad=null;
+    g.querySelectorAll('[required]').forEach(el=>{const ok=el.type==='email'?/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(el.value.trim()):!!el.value.trim();el.closest('.gc-f').classList.toggle('err',!ok);if(!ok&&!bad)bad=el;});
+    const note=document.getElementById('gccNote');
+    if(bad){note.textContent='Please fill in all required fields.';bad.focus();return;}
+    const f=new FormData(g);
+    const body=`Business email: ${f.get('email')}\nName: ${f.get('first')} ${f.get('last')}\nJob title: ${f.get('title')}\nCompany: ${f.get('company')}\nCountry: ${f.get('country')}\nRequest a call: ${f.get('call')?'Yes':'No'}\n\n${f.get('comments')||''}`;
+    location.href=`mailto:${g.dataset.mail||'support.ind@kortexdata.in'}?subject=${encodeURIComponent('GCC Connect assessment: '+f.get('company'))}&body=${encodeURIComponent(body)}`;
+    note.textContent='Opening your email app with your details…';
+  });
+  g.querySelectorAll('.gc-f [required]').forEach(el=>el.addEventListener('input',()=>el.closest('.gc-f').classList.remove('err')));
+})();
