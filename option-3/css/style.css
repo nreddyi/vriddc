@@ -1846,3 +1846,6 @@ p{margin-bottom:16px}
 .gc-copy{flex:1;display:flex;flex-direction:column}
 .gc-target{margin-top:auto}
 .gc-copy .sx-cols{margin-bottom:30px}
+/* GCC page: smaller gap above footer */
+.bento-home .bn-sec.gc-sec{padding-bottom:0!important}
+.bento-home main:has(> .gc-sec:last-child) ~ .footer{margin-top:60px!important}
