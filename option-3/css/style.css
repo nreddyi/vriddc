@@ -1854,3 +1854,14 @@ p{margin-bottom:16px}
 .gc-copy{flex:0 0 auto}
 .gc-copy .sx-cols{margin-bottom:0}
 @media (max-width:1024px){.gc-img{aspect-ratio:16/9;min-height:0;flex:none}}
+/* GCC page: left card at natural size and sticky while the taller form scrolls */
+.gc-grid{align-items:start}
+.gc-img{flex:none;aspect-ratio:16/9;min-height:0}
+.gc-left{position:sticky;top:110px}
+@media (max-width:1024px){.gc-left{position:static}}
+.gc-img{aspect-ratio:3/1}
+.gc-copy{padding:30px 40px 34px}
+.gc-copy h2{font-size:clamp(28px,2.4vw,38px);margin-bottom:14px}
+.gc-copy>p{font-size:16px;line-height:1.75;margin-bottom:22px}
+.gc-left{top:100px}
+@media (max-width:1024px){.gc-img{aspect-ratio:16/9}}
