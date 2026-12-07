@@ -1867,3 +1867,11 @@ p{margin-bottom:16px}
 @media (max-width:1024px){.gc-img{aspect-ratio:16/9}}
 .bento-home .bn-hero.ab-hero:has(+ .hub-sec){margin-bottom:0}
 .bento-home .ab-hero + .hub-sec{margin-top:0;padding-top:80px}
+/* Home campus services: accordion on mobile only (desktop tiles unchanged) */
+.b2 .hm-acc{display:none}
+@media (max-width:760px){
+  .b2{grid-template-areas:"acc" "hyd"}
+  .b2 .t-svc{display:none}
+  .b2 .hm-acc{display:block;grid-area:acc;margin:0}
+  .hm-acc .s2-item{scroll-margin-top:90px}
+}
