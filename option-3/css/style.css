@@ -1879,3 +1879,14 @@ p{margin-bottom:16px}
 .bn-head.bn-stack{display:block;margin-bottom:0}
 .bn-head.bn-stack h2{margin:0 0 20px}
 .bn-head.bn-stack p{max-width:880px;margin:0;font-size:17px;line-height:1.85}
+/* About: Data Park Model as a tinted band; Vision/Mission as clean corporate cards */
+.bento-home .bn-sec.dpm-band{background:linear-gradient(180deg,#f2f5fc 0%,#eef2fa 100%);padding:72px 0 76px!important;margin:30px 0 0}
+.dpm-band::after{right:-8%;top:-40%}
+.dpm-band .bn-stack h2{position:relative;padding-top:22px}
+.dpm-band .bn-stack h2::before{content:"";position:absolute;left:0;top:0;width:44px;height:4px;border-radius:2px;background:#fcd435}
+.dpm-band .bn-stack p{color:#3f4a5e;max-width:920px}
+.bento-home .dpm-band + .ab-sec{padding-top:64px!important}
+.ab-vm .tile{background:#fff;border:1px solid #e3e7f0;box-shadow:0 18px 40px -26px rgba(11,20,48,.25);position:relative;overflow:hidden}
+.ab-vm .tile::before{content:"";position:absolute;left:0;top:0;right:0;height:4px;background:linear-gradient(90deg,#2c3c8c,#4b5fc1)}
+.ab-vm .ab-ic{background:#eef1fa}
+@media (max-width:760px){.bento-home .bn-sec.dpm-band{padding:52px 0 56px!important}.bento-home .dpm-band + .ab-sec{padding-top:44px!important}}
