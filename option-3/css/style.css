@@ -1875,3 +1875,7 @@ p{margin-bottom:16px}
   .b2 .hm-acc{display:block;grid-area:acc;margin:0}
   .hm-acc .s2-item{scroll-margin-top:90px}
 }
+/* About: Data Park Model — heading on top, paragraph below */
+.bn-head.bn-stack{display:block;margin-bottom:0}
+.bn-head.bn-stack h2{margin:0 0 20px}
+.bn-head.bn-stack p{max-width:880px;margin:0;font-size:17px;line-height:1.85}
