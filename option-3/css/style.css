@@ -1901,3 +1901,7 @@ p{margin-bottom:16px}
 .bento-home .bn-sec.dpm-band{padding-bottom:48px!important}
 .bento-home .dpm-band + .ab-sec{background:#eef2fa;padding:0 0 72px!important;margin:0}
 @media (max-width:760px){.bento-home .dpm-band + .ab-sec{padding:0 0 52px!important}.bento-home .bn-sec.dpm-band{padding-bottom:36px!important}}
+/* Home last grid: three cards again — Operators, Vendors, Ready When You Are */
+.bento-home .b3{grid-template-columns:repeat(3,1fr);grid-template-rows:minmax(380px,auto);grid-template-areas:"p1 p2 cta"}
+@media (max-width:1024px){.bento-home .b3{grid-template-columns:1fr 1fr;grid-template-areas:"p1 p2" "cta cta"}}
+@media (max-width:760px){.bento-home .b3{grid-template-columns:1fr;grid-template-areas:"p1" "p2" "cta"}}
