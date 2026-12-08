@@ -1890,3 +1890,10 @@ p{margin-bottom:16px}
 .ab-vm .tile::before{content:"";position:absolute;left:0;top:0;right:0;height:4px;background:linear-gradient(90deg,#2c3c8c,#4b5fc1)}
 .ab-vm .ab-ic{background:#eef1fa}
 @media (max-width:760px){.bento-home .bn-sec.dpm-band{padding:52px 0 56px!important}.bento-home .dpm-band + .ab-sec{padding-top:44px!important}}
+/* Data Park Model band: no yellow line, full-width paragraph, even padding */
+.dpm-band .bn-stack h2{padding-top:0}
+.dpm-band .bn-stack h2::before{display:none}
+.dpm-band .bn-stack p{max-width:none}
+.bento-home .bn-sec.dpm-band{padding:64px 0!important}
+.dpm-band .bn-head{margin-bottom:0!important}
+@media (max-width:760px){.bento-home .bn-sec.dpm-band{padding:48px 0!important}}
