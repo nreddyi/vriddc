@@ -1947,3 +1947,7 @@ p{margin-bottom:16px}
 .t-hyd li b{font-size:30px}
 /* Home service tiles: title only */
 .b2 .t-svc h3{margin-top:auto}
+/* Home CTA card: highlighted label and heading, no paragraph */
+.bento-home .b3 .t-cta{justify-content:center}
+.bento-home .b3 .t-cta .t-k{color:#fcd435;font-size:22px;font-weight:600}
+.bento-home .b3 .t-cta h2{font-size:clamp(40px,3.6vw,56px);line-height:1.05;letter-spacing:-.04em;color:#fff;margin:14px 0 30px}
