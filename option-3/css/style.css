@@ -1945,3 +1945,5 @@ p{margin-bottom:16px}
 .t-hyd ul{flex:1;grid-auto-rows:1fr}
 .t-hyd li{display:flex;align-items:center;padding:12px 0}
 .t-hyd li b{font-size:30px}
+/* Home service tiles: title only */
+.b2 .t-svc h3{margin-top:auto}
