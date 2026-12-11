@@ -229,7 +229,6 @@ document.querySelectorAll('.nl-form').forEach(f=>f.addEventListener('submit',e=>
 {
   const links=document.querySelectorAll('[data-jv-call]');
   if(links.length){
-    const times=[['Morning','9 AM – 12 PM'],['Afternoon','12 PM – 3 PM'],['Evening','3 PM – 6 PM'],['Anytime','9 AM – 6 PM']];
     const d=document.createElement('dialog');
     d.className='jv-modal';
     d.setAttribute('aria-labelledby','jvTitle');
@@ -239,13 +238,13 @@ document.querySelectorAll('.nl-form').forEach(f=>f.addEventListener('submit',e=>
       <h2 id="jvTitle">Request a call back</h2>
       <p class="jv-sub">Share your number and a good time to call. Our team will reach out.</p>
       <label class="jv-f"><span>Phone number</span><input type="tel" name="phone" placeholder="+91 98765 43210" autocomplete="tel" required></label>
-      <div class="jv-f"><span>Good time to call</span><div class="jv-times">${times.map(([t,h],i)=>`<label><input type="radio" name="time" value="${t} (${h})"${i?'':' checked'}><b>${t}<small>${h}</small></b></label>`).join('')}</div></div>
+      <label class="jv-f"><span>Good time to call</span><input type="text" name="time" placeholder="e.g. Tomorrow, 11 AM" required></label>
       <button type="submit" class="jv-send">Request call back <svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
       <p class="jv-note" role="status"></p>
     </form>`;
     document.body.appendChild(d);
     const f=d.querySelector('form'), note=d.querySelector('.jv-note'), ph=f.phone;
-    const open=e=>{e.preventDefault();note.textContent='';ph.classList.remove('err');d.showModal();setTimeout(()=>ph.focus(),50);};
+    const open=e=>{e.preventDefault();note.textContent='';ph.classList.remove('err');f.time.classList.remove('err');d.showModal();setTimeout(()=>ph.focus(),50);};
     links.forEach(a=>a.addEventListener('click',open));
     d.querySelector('.jv-x').addEventListener('click',()=>d.close());
     d.addEventListener('click',e=>{if(e.target===d)d.close();});
@@ -254,7 +253,8 @@ document.querySelectorAll('.nl-form').forEach(f=>f.addEventListener('submit',e=>
       const n=ph.value.replace(/[^\d+]/g,'');
       if(n.replace(/\D/g,'').length<10){ph.classList.add('err');note.textContent='Please enter a valid phone number.';ph.focus();return;}
       ph.classList.remove('err');
-      const t=new FormData(f).get('time');
+      const tm=f.time; if(!tm.value.trim()){tm.classList.add('err');note.textContent='Please tell us a good time to call.';tm.focus();return;} tm.classList.remove('err');
+      const t=tm.value.trim();
       const body=`Joint Venture call-back request\n\nPhone: ${ph.value}\nGood time to call: ${t}`;
       location.href=`mailto:${'Info@kortexdat.in'}?subject=${encodeURIComponent('Joint Venture: call back request')}&body=${encodeURIComponent(body)}`;
       note.textContent='Opening your email app with your request…';
