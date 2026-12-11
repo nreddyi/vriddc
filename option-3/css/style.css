@@ -1919,3 +1919,7 @@ p{margin-bottom:16px}
 /* Hyderabad advantage boxes: icon + title only */
 .ab2 .t-fact[style*="grid-area:f"]{justify-content:center}
 .ab2 .t-fact[style*="grid-area:f"] b{font-size:26px;margin-top:14px}
+/* Hyderabad advantage boxes: icon and title on one line */
+.ab2 .t-fact[style*="grid-area:f"]{flex-direction:row;align-items:center;justify-content:flex-start;gap:18px}
+.ab2 .t-fact[style*="grid-area:f"] .ab-ic{margin:0;flex:none}
+.ab2 .t-fact[style*="grid-area:f"] b{margin:0}
