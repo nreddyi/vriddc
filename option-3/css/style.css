@@ -1923,3 +1923,7 @@ p{margin-bottom:16px}
 .ab2 .t-fact[style*="grid-area:f"]{flex-direction:row;align-items:center;justify-content:flex-start;gap:18px}
 .ab2 .t-fact[style*="grid-area:f"] .ab-ic{margin:0;flex:none}
 .ab2 .t-fact[style*="grid-area:f"] b{margin:0}
+/* Hyderabad section: tighter, balanced heights */
+.ab2 .t-fact[style*="grid-area:f"]{min-height:120px;padding-top:26px;padding-bottom:26px}
+.ab2 .t-ink{padding:40px 40px 38px}
+.ab2 .t-ink h2{margin:22px 0 22px}
