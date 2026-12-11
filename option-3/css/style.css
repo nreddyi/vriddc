@@ -1971,3 +1971,32 @@ main:has(.tm-sec) ~ .footer{margin-top:60px}
 @media (max-width:1100px){.tm-grid{gap:16px}}
 @media (max-width:860px){.tm-grid{grid-template-columns:repeat(2,1fr);gap:16px}.tm-info h3{font-size:17px}}
 @media (max-width:420px){.tm-card{padding:9px}.tm-info{padding:14px 6px 6px}.tm-info h3{font-size:15.5px}.tm-info p{font-size:13px}}
+
+/* Joint Venture call-back popup */
+.jv-modal{margin:auto;inset:0;max-height:calc(100vh - 32px);border:0;padding:0;background:transparent;max-width:calc(100vw - 32px);width:480px;overflow:visible}
+.jv-modal::backdrop{background:rgba(8,14,34,.55);backdrop-filter:blur(3px)}
+.jv-modal[open]{animation:jvIn .28s ease}
+@keyframes jvIn{from{opacity:0;transform:translateY(14px) scale(.98)}to{opacity:1;transform:none}}
+.jv-box{position:relative;background:#fff;border-radius:24px;padding:38px 36px 30px;box-shadow:0 40px 90px -30px rgba(11,20,48,.5)}
+.jv-x{position:absolute;top:16px;right:16px;width:38px;height:38px;border-radius:50%;border:1px solid #e4e7ee;background:#fff;font-size:24px;line-height:1;color:#0b1430;cursor:pointer;display:grid;place-items:center}
+.jv-x:hover{background:#f3f4f6}
+.jv-k{display:block;font-size:14px;font-weight:500;color:#5b6478;margin-bottom:8px}
+.jv-box h2{font-family:var(--head);font-size:30px;font-weight:600;letter-spacing:-.02em;line-height:1.15;color:#0b1430;margin:0 0 8px}
+.jv-sub{font-size:15px;line-height:1.6;color:#5b6478;margin:0 0 24px}
+.jv-f{display:block;margin-bottom:18px}
+.jv-f>span{display:block;font-size:14px;font-weight:500;color:#0b1430;margin-bottom:8px}
+.jv-f input[type=tel]{width:100%;box-sizing:border-box;height:52px;border:1px solid #dfe3ea;border-radius:14px;padding:0 16px;font:inherit;font-size:16px;color:#0b1430;background:#f7f8fa;outline:none;transition:border-color .2s,background .2s}
+.jv-f input[type=tel]:focus{border-color:#0b1430;background:#fff}
+.jv-f input.err{border-color:#d93636}
+.jv-times{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.jv-times label{cursor:pointer}
+.jv-times input{position:absolute;opacity:0;pointer-events:none}
+.jv-times b{display:flex;flex-direction:column;gap:2px;align-items:center;justify-content:center;text-align:center;min-height:52px;padding:8px 10px;border:1px solid #dfe3ea;border-radius:14px;font-size:13.5px;font-weight:500;color:#0b1430;background:#f7f8fa;transition:all .2s}
+.jv-times input:checked+b{background:#0b1430;border-color:#0b1430;color:#fff}
+.jv-times input:focus-visible+b{outline:2px solid #4a5bd4;outline-offset:2px}
+.jv-send{margin-top:8px;width:100%;height:54px;border:0;border-radius:999px;background:#0b1430;color:#fff;font-family:var(--head);font-size:16px;font-weight:600;display:flex;align-items:center;justify-content:center;gap:10px;cursor:pointer;transition:background .2s}
+.jv-send:hover{background:#1c2a55}
+.jv-send svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:2}
+.jv-note{margin:12px 0 0;font-size:14px;color:#5b6478;text-align:center;min-height:1em}
+@media (max-width:480px){.jv-box{padding:30px 20px 22px}.jv-box h2{font-size:25px}.jv-times b{font-size:12.5px}}
+.jv-times b small{font-size:12.5px;font-weight:400;opacity:.7}
