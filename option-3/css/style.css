@@ -1916,3 +1916,6 @@ p{margin-bottom:16px}
 .ab2 .t-fact[style*="grid-area:f"] b{font-size:22px}
 @media (max-width:1024px){.ab2{grid-template-columns:1fr 1fr;grid-template-areas:"h h" "f1 f2" "f3 f3" "p p"}}
 @media (max-width:760px){.ab2{grid-template-columns:1fr;grid-template-areas:"h" "f1" "f2" "f3" "p"}}
+/* Hyderabad advantage boxes: icon + title only */
+.ab2 .t-fact[style*="grid-area:f"]{justify-content:center}
+.ab2 .t-fact[style*="grid-area:f"] b{font-size:26px;margin-top:14px}
