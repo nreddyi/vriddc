@@ -1907,3 +1907,6 @@ p{margin-bottom:16px}
 @media (max-width:760px){.bento-home .b3{grid-template-columns:1fr;grid-template-areas:"p1" "p2" "cta"}}
 /* Home stat tiles: number only, vertically centred */
 .b1 .t-stat{justify-content:center}
+/* Contact: bigger "Prefer to talk?" */
+.ct-quick .ct-talk{font-size:clamp(30px,2.6vw,40px);font-weight:500;letter-spacing:-.03em;line-height:1.1;color:#fff;margin:0 0 8px}
+.ct-quick .ct-talk-sub{display:block;font-size:16px;color:rgba(255,255,255,.72);margin-bottom:22px}

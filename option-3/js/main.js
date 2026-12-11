@@ -52,7 +52,7 @@
     form.addEventListener('submit', e => {
       e.preventDefault();
       const f = new FormData(form);
-      const body = `Name: ${f.get('name')}\nEmail: ${f.get('email')}\nPhone: ${f.get('phone')}\nEnquiry: ${f.get('type')}\n\n${f.get('message') || ''}`;
+      const body = `Name: ${f.get('name')}\nCompany: ${f.get('company')}\nEmail: ${f.get('email')}\nPhone: ${f.get('phone')}\nEnquiry: ${f.get('type')}\n\n${f.get('message') || ''}`;
       location.href = `mailto:${form.dataset.mail || 'support.ind@kortexdata.in'}?subject=${encodeURIComponent('Kortex enquiry: ' + f.get('type'))}&body=${encodeURIComponent(body)}`;
       document.getElementById('formNote').textContent = 'Opening your email app with your message…';
     });
