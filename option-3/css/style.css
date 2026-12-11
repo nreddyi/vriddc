@@ -1905,3 +1905,5 @@ p{margin-bottom:16px}
 .bento-home .b3{grid-template-columns:repeat(3,1fr);grid-template-rows:minmax(380px,auto);grid-template-areas:"p1 p2 cta"}
 @media (max-width:1024px){.bento-home .b3{grid-template-columns:1fr 1fr;grid-template-areas:"p1 p2" "cta cta"}}
 @media (max-width:760px){.bento-home .b3{grid-template-columns:1fr;grid-template-areas:"p1" "p2" "cta"}}
+/* Home stat tiles: number only, vertically centred */
+.b1 .t-stat{justify-content:center}
