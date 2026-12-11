@@ -243,7 +243,7 @@ document.querySelectorAll('.nl-form').forEach(f=>f.addEventListener('submit',e=>
         ${fld('jv-phone','Phone Number','<input id="jv-phone" name="phone" type="tel" required autocomplete="tel">')}
         ${fld('jv-msg','Message','<textarea id="jv-msg" name="message" required placeholder="Type Message"></textarea>',1)}
       </div>
-      <button type="submit" class="bn-btn jv-send">Submit Enquiry <svg viewBox="0 0 24 24"><path d="M5 12h14M13 5l7 7-7 7"/></svg></button>
+      <button type="submit" class="bn-btn jv-send">Submit <svg viewBox="0 0 24 24"><path d="M5 12h14M13 5l7 7-7 7"/></svg></button>
       <p class="jv-note" role="status"></p>
     </form>`;
     document.body.appendChild(d);
