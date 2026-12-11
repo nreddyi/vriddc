@@ -1927,3 +1927,6 @@ p{margin-bottom:16px}
 .ab2 .t-fact[style*="grid-area:f"]{min-height:120px;padding-top:26px;padding-bottom:26px}
 .ab2 .t-ink{padding:40px 40px 38px}
 .ab2 .t-ink h2{margin:22px 0 22px}
+/* Hyderabad card label bigger */
+.ab2 .t-ink .t-k{font-size:20px;font-weight:500;color:#c9d2ff;letter-spacing:-.01em}
+@media (max-width:760px){.ab2 .t-ink .t-k{font-size:17px}}
