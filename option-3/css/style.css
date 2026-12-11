@@ -1930,3 +1930,8 @@ p{margin-bottom:16px}
 /* Hyderabad card label bigger */
 .ab2 .t-ink .t-k{font-size:20px;font-weight:500;color:#c9d2ff;letter-spacing:-.01em}
 @media (max-width:760px){.ab2 .t-ink .t-k{font-size:17px}}
+/* TS-iPASS box hidden: drop its grid row */
+.ab2 [hidden]{display:none!important}
+.ab2{grid-template-areas:"h f1" "h f2" "h f3"}
+@media (max-width:1024px){.ab2{grid-template-areas:"h h" "f1 f2" "f3 f3"}}
+@media (max-width:760px){.ab2{grid-template-areas:"h" "f1" "f2" "f3"}}
