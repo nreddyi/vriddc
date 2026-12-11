@@ -235,8 +235,7 @@ document.querySelectorAll('.nl-form').forEach(f=>f.addEventListener('submit',e=>
     const fld=(id,lbl,attrs,full)=>`<div class="fld${full?' full':''}"><label for="${id}">${lbl} *</label>${attrs}</div>`;
     d.innerHTML=`<form class="jv-box" novalidate>
       <button type="button" class="jv-x" aria-label="Close">&times;</button>
-      <span class="jv-k">Joint Venture</span>
-      <h2 id="jvTitle">Joint Venture Enquiry</h2>
+      <h2 id="jvTitle">Good time to call</h2>
       <div class="ct-fields jv-fields">
         ${fld('jv-name','Full Name','<input id="jv-name" name="name" required autocomplete="name">')}
         ${fld('jv-company','Company Name','<input id="jv-company" name="company" required autocomplete="organization">')}
@@ -244,7 +243,7 @@ document.querySelectorAll('.nl-form').forEach(f=>f.addEventListener('submit',e=>
         ${fld('jv-phone','Phone Number','<input id="jv-phone" name="phone" type="tel" required autocomplete="tel">')}
         ${fld('jv-msg','Message','<textarea id="jv-msg" name="message" required placeholder="Type Message"></textarea>',1)}
       </div>
-      <button type="submit" class="bn-btn jv-send">Good time to call <svg viewBox="0 0 24 24"><path d="M5 12h14M13 5l7 7-7 7"/></svg></button>
+      <button type="submit" class="bn-btn jv-send">Submit Enquiry <svg viewBox="0 0 24 24"><path d="M5 12h14M13 5l7 7-7 7"/></svg></button>
       <p class="jv-note" role="status"></p>
     </form>`;
     document.body.appendChild(d);
