@@ -1951,3 +1951,6 @@ p{margin-bottom:16px}
 .bento-home .b3 .t-cta{justify-content:center}
 .bento-home .b3 .t-cta .t-k{color:#fcd435;font-size:22px;font-weight:600}
 .bento-home .b3 .t-cta h2{font-size:clamp(40px,3.6vw,56px);line-height:1.05;letter-spacing:-.04em;color:#fff;margin:14px 0 30px}
+/* Home CTA heading on exactly two lines */
+.bento-home .b3 .t-cta h2{font-size:clamp(34px,3vw,48px)}
+.bento-home .b3 .t-cta h2 .nw{white-space:nowrap}
