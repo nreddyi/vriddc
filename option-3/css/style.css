@@ -2000,3 +2000,14 @@ main:has(.tm-sec) ~ .footer{margin-top:60px}
 .jv-note{margin:12px 0 0;font-size:14px;color:#5b6478;text-align:center;min-height:1em}
 @media (max-width:480px){.jv-box{padding:30px 20px 22px}.jv-box h2{font-size:25px}.jv-times b{font-size:12.5px}}
 .jv-times b small{font-size:12.5px;font-weight:400;opacity:.7}
+/* JV popup: contact-style fields */
+.jv-modal{width:680px}
+.jv-box{background:#f3f4f6;padding:40px 40px 32px}
+.jv-box h2{font-size:clamp(26px,2.6vw,34px);font-weight:500;letter-spacing:-.03em;margin-bottom:26px}
+.jv-fields{margin-bottom:26px}
+.jv-box .fld input,.jv-box .fld textarea{border-bottom-color:#d6d9e0;background:transparent}
+.jv-box .fld textarea{min-height:110px}
+.jv-box .fld input.err,.jv-box .fld textarea.err{border-bottom-color:#d93636}
+.jv-box .jv-send{width:auto;height:58px;padding:0 30px;border-radius:999px;font-size:17px;display:inline-flex}
+.jv-box .jv-note{text-align:left}
+@media (max-width:760px){.jv-box{padding:30px 22px 24px}.jv-fields{grid-template-columns:1fr}}

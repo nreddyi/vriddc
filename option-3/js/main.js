@@ -225,39 +225,48 @@ document.querySelectorAll('.nl-form').forEach(f=>f.addEventListener('submit',e=>
   g.querySelectorAll('.gc-f [required]').forEach(el=>el.addEventListener('input',()=>el.closest('.gc-f').classList.remove('err')));
 })();
 
-// Top bar "Joint Venture": call-back popup (phone + good time to call)
+// Top bar "Joint Venture": enquiry popup
 {
   const links=document.querySelectorAll('[data-jv-call]');
   if(links.length){
     const d=document.createElement('dialog');
     d.className='jv-modal';
     d.setAttribute('aria-labelledby','jvTitle');
+    const fld=(id,lbl,attrs,full)=>`<div class="fld${full?' full':''}"><label for="${id}">${lbl} *</label>${attrs}</div>`;
     d.innerHTML=`<form class="jv-box" novalidate>
       <button type="button" class="jv-x" aria-label="Close">&times;</button>
       <span class="jv-k">Joint Venture</span>
-      <h2 id="jvTitle">Request a call back</h2>
-      <p class="jv-sub">Share your number and a good time to call. Our team will reach out.</p>
-      <label class="jv-f"><span>Phone number</span><input type="tel" name="phone" placeholder="+91 98765 43210" autocomplete="tel" required></label>
-      <label class="jv-f"><span>Good time to call</span><input type="text" name="time" placeholder="e.g. Tomorrow, 11 AM" required></label>
-      <button type="submit" class="jv-send">Request call back <svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
+      <h2 id="jvTitle">Joint Venture Enquiry</h2>
+      <div class="ct-fields jv-fields">
+        ${fld('jv-name','Full Name','<input id="jv-name" name="name" required autocomplete="name">')}
+        ${fld('jv-company','Company Name','<input id="jv-company" name="company" required autocomplete="organization">')}
+        ${fld('jv-email','Email Address','<input id="jv-email" name="email" type="email" required autocomplete="email">')}
+        ${fld('jv-phone','Phone Number','<input id="jv-phone" name="phone" type="tel" required autocomplete="tel">')}
+        ${fld('jv-msg','Message','<textarea id="jv-msg" name="message" required placeholder="Type Message"></textarea>',1)}
+      </div>
+      <button type="submit" class="bn-btn jv-send">Good time to call <svg viewBox="0 0 24 24"><path d="M5 12h14M13 5l7 7-7 7"/></svg></button>
       <p class="jv-note" role="status"></p>
     </form>`;
     document.body.appendChild(d);
-    const f=d.querySelector('form'), note=d.querySelector('.jv-note'), ph=f.phone;
-    const open=e=>{e.preventDefault();note.textContent='';ph.classList.remove('err');f.time.classList.remove('err');d.showModal();setTimeout(()=>ph.focus(),50);};
+    const f=d.querySelector('form'), note=d.querySelector('.jv-note');
+    const open=e=>{e.preventDefault();note.textContent='';f.querySelectorAll('.err').forEach(x=>x.classList.remove('err'));d.showModal();setTimeout(()=>f.name.focus(),50);};
     links.forEach(a=>a.addEventListener('click',open));
     d.querySelector('.jv-x').addEventListener('click',()=>d.close());
     d.addEventListener('click',e=>{if(e.target===d)d.close();});
     f.addEventListener('submit',e=>{
       e.preventDefault();
-      const n=ph.value.replace(/[^\d+]/g,'');
-      if(n.replace(/\D/g,'').length<10){ph.classList.add('err');note.textContent='Please enter a valid phone number.';ph.focus();return;}
-      ph.classList.remove('err');
-      const tm=f.time; if(!tm.value.trim()){tm.classList.add('err');note.textContent='Please tell us a good time to call.';tm.focus();return;} tm.classList.remove('err');
-      const t=tm.value.trim();
-      const body=`Joint Venture call-back request\n\nPhone: ${ph.value}\nGood time to call: ${t}`;
-      location.href=`mailto:${'Info@kortexdat.in'}?subject=${encodeURIComponent('Joint Venture: call back request')}&body=${encodeURIComponent(body)}`;
-      note.textContent='Opening your email app with your request…';
+      let bad=null;
+      f.querySelectorAll('input,textarea').forEach(el=>{
+        let ok=el.value.trim()!=='';
+        if(ok&&el.type==='email')ok=/^\S+@\S+\.\S+$/.test(el.value.trim());
+        if(ok&&el.type==='tel')ok=el.value.replace(/\D/g,'').length>=10;
+        el.classList.toggle('err',!ok); if(!ok&&!bad)bad=el;
+      });
+      if(bad){note.textContent='Please fill in all fields correctly.';bad.focus();return;}
+      const v=k=>f[k].value.trim();
+      const body=`Joint Venture enquiry\n\nName: ${v('name')}\nCompany: ${v('company')}\nEmail: ${v('email')}\nPhone: ${v('phone')}\n\n${v('message')}`;
+      location.href=`mailto:Info@kortexdat.in?subject=${encodeURIComponent('Joint Venture enquiry')}&body=${encodeURIComponent(body)}`;
+      note.textContent='Opening your email app with your enquiry…';
     });
   }
 }
