@@ -2041,3 +2041,13 @@ main:has(.tm-sec) ~ .footer{margin-top:60px}
 .t-hyd > .t-k{font-size:20px;font-weight:600;color:#fcd435}
 .t-hyd li{flex-direction:column;align-items:flex-start;justify-content:center;gap:6px}
 .t-hyd li span{font-size:14.5px;line-height:1.45;color:rgba(255,255,255,.7)}
+/* Site-wide: round arrow buttons in brand yellow (default + hover) */
+.t-go,.hs-card-go,.sx-tab i,.sol-row .go,.sm-go,.th-arrow,
+.hsol-arrows button,.fs-arrows button,.fs-nav .fs-arrows button,.hs-arrows button{
+  background:#fcd435!important;border-color:#fcd435!important;color:#0b1430!important;box-shadow:none}
+.t-go svg,.hs-card-go svg,.sx-tab i svg,.sol-row .go svg,.sm-go svg,.th-arrow svg,
+.hsol-arrows button svg,.fs-arrows button svg,.hs-arrows button svg{stroke:#0b1430!important;color:#0b1430}
+.t-go:hover,.hs-card-go:hover,.sx-tab:hover i,.sx-tab[aria-selected="true"] i,.tile:hover .t-go,.hs-card:hover .hs-card-go,a:hover .hs-card-go,.sol-row:hover .go,.sm-go:hover,a:hover .sm-go,.th-arrow:hover,
+.hsol-arrows button:hover,.fs-arrows button:hover,.fs-nav .fs-arrows button:hover,.hs-arrows button:hover{
+  background:#ffe066!important;border-color:#ffe066!important;color:#0b1430!important;box-shadow:0 8px 20px -10px rgba(252,212,53,.9)!important}
+.hsol-arrows button:disabled,.fs-arrows button:disabled{opacity:.45}
