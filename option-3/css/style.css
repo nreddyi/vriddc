@@ -2024,3 +2024,10 @@ main:has(.tm-sec) ~ .footer{margin-top:60px}
 .t-stat .st-ic svg{width:26px;height:26px;stroke-width:1.7}
 .t-stat .st-ic + b{margin-top:22px}
 @media (max-width:760px){.t-stat .st-ic{width:44px;height:44px;border-radius:12px}.t-stat .st-ic svg{width:22px;height:22px}.t-stat .st-ic + b{margin-top:16px}}
+/* Stat tiles: icon beside the number, brand yellow */
+.t-stat .st-row{display:flex;align-items:center;gap:14px}
+.t-stat .st-row b{margin-top:0}
+.t-stat .st-ic + b{margin-top:0}
+.t-stat .st-ic{background:#0b1430;color:#fcd435;box-shadow:none}
+.t-stat.t-ink .st-ic{background:rgba(255,255,255,.1);color:#fcd435}
+@media (max-width:760px){.t-stat .st-row{gap:10px}}
