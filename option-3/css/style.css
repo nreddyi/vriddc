@@ -2051,3 +2051,12 @@ main:has(.tm-sec) ~ .footer{margin-top:60px}
 .hsol-arrows button:hover,.fs-arrows button:hover,.fs-nav .fs-arrows button:hover,.hs-arrows button:hover{
   background:#ffe066!important;border-color:#ffe066!important;color:#0b1430!important;box-shadow:0 8px 20px -10px rgba(252,212,53,.9)!important}
 .hsol-arrows button:disabled,.fs-arrows button:disabled{opacity:.45}
+/* Campus services: image + text always shown (was hover-only); hover adds a gentle zoom */
+.t-svc .sm-bg{opacity:1!important;transform:scale(1);transition:transform .7s var(--ease)}
+.t-svc::after{opacity:1}
+.t-svc h3{color:#fff}
+.t-svc p{color:rgba(255,255,255,.82)}
+.t-svc .t-ic{background:rgba(255,255,255,.15);color:#fff}
+.t-svc .t-go svg{transform:rotate(0)}
+.t-svc:hover .sm-bg{transform:scale(1.06)}
+.t-svc:hover::after{background:linear-gradient(180deg,rgba(14,21,37,.35),rgba(14,21,37,.85))}
