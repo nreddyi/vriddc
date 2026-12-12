@@ -2037,3 +2037,7 @@ main:has(.tm-sec) ~ .footer{margin-top:60px}
 .b1 .t-stat,.ab1 .t-stat{min-height:0;padding-top:24px;padding-bottom:24px}
 @media (max-width:1024px){.b1,.ab1{grid-template-rows:auto}.b1 .t-stat,.ab1 .t-stat{min-height:130px}}
 @media (max-width:640px){.b1 .t-stat,.ab1 .t-stat{min-height:110px}}
+/* Why Hyderabad: labels under figures, bigger yellow kicker */
+.t-hyd > .t-k{font-size:20px;font-weight:600;color:#fcd435}
+.t-hyd li{flex-direction:column;align-items:flex-start;justify-content:center;gap:6px}
+.t-hyd li span{font-size:14.5px;line-height:1.45;color:rgba(255,255,255,.7)}
