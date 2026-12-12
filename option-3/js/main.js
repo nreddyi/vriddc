@@ -269,3 +269,121 @@ document.querySelectorAll('.nl-form').forEach(f=>f.addEventListener('submit',e=>
     });
   }
 }
+
+// Partners page "Become a Partner": partner application popup
+{
+  const links=document.querySelectorAll('[data-partner-form]');
+  if(links.length){
+    const cats=['EPC & construction','Project services','Power & electrical','DC design & engineering','Cooling & mechanical','Connectivity & carriers','Networking & fibre','Monitoring','IT & servers','Security systems','Backup power','Fire & safety'];
+    const d=document.createElement('dialog');
+    d.className='jv-modal pa-modal';
+    d.setAttribute('aria-labelledby','paTitle');
+    const fld=(id,lbl,attrs,full)=>`<div class="fld${full?' full':''}"><label for="${id}">${lbl} *</label>${attrs}</div>`;
+    d.innerHTML=`<form class="jv-box" novalidate>
+      <button type="button" class="jv-x" aria-label="Close">&times;</button>
+      <h2 id="paTitle">Become a Partner</h2>
+      <div class="ct-fields jv-fields">
+        ${fld('pa-name','Full Name','<input id="pa-name" name="name" required autocomplete="name">')}
+        ${fld('pa-company','Company Name','<input id="pa-company" name="company" required autocomplete="organization">')}
+        ${fld('pa-email','Email Address','<input id="pa-email" name="email" type="email" required autocomplete="email">')}
+        ${fld('pa-phone','Phone Number','<input id="pa-phone" name="phone" type="tel" required autocomplete="tel">')}
+        ${fld('pa-type','Partner','<select id="pa-type" name="partner" required><option value="">Select partner type</option>'+cats.map(c=>`<option>${c.replace(/&/g,'&amp;')}</option>`).join('')+'</select>',1)}
+        ${fld('pa-msg','Message','<textarea id="pa-msg" name="message" required placeholder="Type Message"></textarea>',1)}
+      </div>
+      <button type="submit" class="bn-btn jv-send">Submit <svg viewBox="0 0 24 24"><path d="M5 12h14M13 5l7 7-7 7"/></svg></button>
+      <p class="jv-note" role="status"></p>
+    </form>`;
+    document.body.appendChild(d);
+    const f=d.querySelector('form'), note=d.querySelector('.jv-note');
+    const open=e=>{e.preventDefault();note.textContent='';f.querySelectorAll('.err').forEach(x=>x.classList.remove('err'));d.showModal();setTimeout(()=>f.name.focus(),50);};
+    links.forEach(a=>{a.addEventListener('click',open);if(a.tagName!=='A')a.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' ')open(e);});});
+    d.querySelector('.jv-x').addEventListener('click',()=>d.close());
+    d.addEventListener('click',e=>{if(e.target===d)d.close();});
+    f.addEventListener('submit',e=>{
+      e.preventDefault();
+      let bad=null;
+      f.querySelectorAll('input,select,textarea').forEach(el=>{
+        let ok=el.value.trim()!=='';
+        if(ok&&el.type==='email')ok=/^\S+@\S+\.\S+$/.test(el.value.trim());
+        if(ok&&el.type==='tel')ok=el.value.replace(/\D/g,'').length>=10;
+        el.classList.toggle('err',!ok); if(!ok&&!bad)bad=el;
+      });
+      if(bad){note.textContent='Please fill in all fields correctly.';bad.focus();return;}
+      const v=k=>f[k].value.trim();
+      const body=`Partner application\n\nName: ${v('name')}\nCompany: ${v('company')}\nEmail: ${v('email')}\nPhone: ${v('phone')}\nPartner: ${v('partner')}\n\n${v('message')}`;
+      location.href=`mailto:info@kortex.com?subject=${encodeURIComponent('Partner application: '+v('partner'))}&body=${encodeURIComponent(body)}`;
+      note.textContent='Opening your email app with your application…';
+    });
+  }
+}
+
+// Partners page "Discuss your project": project enquiry popup (image or button)
+{
+  const links=document.querySelectorAll('[data-project-form]');
+  if(links.length){
+    const d=document.createElement('dialog');
+    d.className='jv-modal pj-modal';
+    d.setAttribute('aria-labelledby','pjTitle');
+    const fld=(id,lbl,attrs,full)=>`<div class="fld${full?' full':''}"><label for="${id}">${lbl} *</label>${attrs}</div>`;
+    d.innerHTML=`<form class="jv-box" novalidate>
+      <button type="button" class="jv-x" aria-label="Close">&times;</button>
+      <h2 id="pjTitle">Discuss Your Project</h2>
+      <div class="ct-fields jv-fields">
+        ${fld('pj-name','Full Name','<input id="pj-name" name="name" required autocomplete="name">')}
+        ${fld('pj-company','Company Name','<input id="pj-company" name="company" required autocomplete="organization">')}
+        ${fld('pj-email','Email Address','<input id="pj-email" name="email" type="email" required autocomplete="email">')}
+        ${fld('pj-phone','Phone Number','<input id="pj-phone" name="phone" type="tel" required autocomplete="tel">')}
+        ${fld('pj-msg','Message','<textarea id="pj-msg" name="message" required placeholder="Tell us about your project"></textarea>',1)}
+      </div>
+      <button type="submit" class="bn-btn jv-send">Submit <svg viewBox="0 0 24 24"><path d="M5 12h14M13 5l7 7-7 7"/></svg></button>
+      <p class="jv-note" role="status"></p>
+    </form>`;
+    document.body.appendChild(d);
+    const f=d.querySelector('form'), note=d.querySelector('.jv-note');
+    const open=e=>{e.preventDefault();note.textContent='';f.querySelectorAll('.err').forEach(x=>x.classList.remove('err'));d.showModal();setTimeout(()=>f.name.focus(),50);};
+    links.forEach(a=>{
+      a.addEventListener('click',open);
+      if(a.tagName!=='A')a.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' ')open(e);});
+    });
+    d.querySelector('.jv-x').addEventListener('click',()=>d.close());
+    d.addEventListener('click',e=>{if(e.target===d)d.close();});
+    f.addEventListener('submit',e=>{
+      e.preventDefault();
+      let bad=null;
+      f.querySelectorAll('input,textarea').forEach(el=>{
+        let ok=el.value.trim()!=='';
+        if(ok&&el.type==='email')ok=/^\S+@\S+\.\S+$/.test(el.value.trim());
+        if(ok&&el.type==='tel')ok=el.value.replace(/\D/g,'').length>=10;
+        el.classList.toggle('err',!ok); if(!ok&&!bad)bad=el;
+      });
+      if(bad){note.textContent='Please fill in all fields correctly.';bad.focus();return;}
+      const v=k=>f[k].value.trim();
+      const body=`Data-centre project enquiry\n\nName: ${v('name')}\nCompany: ${v('company')}\nEmail: ${v('email')}\nPhone: ${v('phone')}\n\n${v('message')}`;
+      location.href=`mailto:info@kortex.com?subject=${encodeURIComponent('Project enquiry: '+v('company'))}&body=${encodeURIComponent(body)}`;
+      note.textContent='Opening your email app with your enquiry…';
+    });
+  }
+}
+
+// Solutions page (mobile): turn the tabbed explorer into a +/- accordion
+{
+  const panels=[...document.querySelectorAll('.sx-panels .sx-panel')];
+  if(panels.length){
+    const heads=panels.map(p=>{
+      const tab=document.querySelector(`.sx-tab[data-t="${p.id}"]`);
+      const b=document.createElement('button');
+      b.type='button'; b.className='sx-acc'; b.setAttribute('aria-controls',p.id); b.setAttribute('aria-expanded','false');
+      b.innerHTML=`<span class="sx-n">${tab?tab.querySelector('.sx-n').textContent:''}</span><span class="sx-tt"><b>${tab?tab.querySelector('.sx-tt b').innerHTML:p.querySelector('h2').innerHTML}</b>${tab&&tab.querySelector('.sx-tt small')?`<small>${tab.querySelector('.sx-tt small').innerHTML}</small>`:''}</span><i aria-hidden="true"></i>`;
+      p.parentNode.insertBefore(b,p);
+      return b;
+    });
+    const set=(p,open)=>{p.classList.toggle('acc-open',open);heads[panels.indexOf(p)].setAttribute('aria-expanded',open);heads[panels.indexOf(p)].classList.toggle('on',open)};
+    heads.forEach((b,i)=>b.addEventListener('click',()=>{
+      const p=panels[i], open=!p.classList.contains('acc-open');
+      panels.forEach(x=>set(x,false)); set(p,open);
+      if(open) setTimeout(()=>b.scrollIntoView({behavior:'smooth',block:'start'}),60);
+    }));
+    const h=location.hash.replace('#',''); const start=document.getElementById('sx-'+h)||panels[0];
+    if(panels.includes(start)) set(start,true);
+  }
+}

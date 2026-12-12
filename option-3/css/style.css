@@ -2060,3 +2060,115 @@ main:has(.tm-sec) ~ .footer{margin-top:60px}
 .t-svc .t-go svg{transform:rotate(0)}
 .t-svc:hover .sm-bg{transform:scale(1.06)}
 .t-svc:hover::after{background:linear-gradient(180deg,rgba(14,21,37,.35),rgba(14,21,37,.85))}
+
+/* Hero intro: one-line headline + bullet points */
+.fs-copy .fs-lead{font-size:16px;line-height:1.85;margin-bottom:30px;color:#d6dcf0}
+.fs-copy .fs-lead p{font-size:inherit;line-height:inherit;margin:0}
+.fs-copy .fs-lead ul{list-style:none;margin:6px 0 0;padding:0;display:flex;flex-wrap:wrap;align-items:center;gap:4px 26px}
+.fs-copy .fs-lead li{position:relative;padding-left:16px;white-space:nowrap}
+.fs-copy .fs-lead li::before{content:"";position:absolute;left:0;top:50%;width:6px;height:6px;margin-top:-3px;border-radius:50%;background:#fcd435}
+@media (max-width:760px){.fs-copy .fs-lead{font-size:15px;line-height:1.75;margin-bottom:24px}}
+
+/* About page: compact 30 Acres / 200 MW stat boxes, sized to their content */
+.ab1{grid-template-rows:minmax(240px,auto) auto;grid-template-areas:"ph ph ov ov" "ph ph st st"}
+.ab-stats{display:flex;flex-wrap:wrap;gap:14px;align-items:flex-start;align-self:start}
+.ab1 .ab-stats .t-stat{flex:0 0 auto;min-height:0;padding:12px 20px 12px 14px}
+.ab1 .t-stat b{font-size:34px}
+.ab1 .t-stat b small{font-size:14px}
+.ab1 .t-stat .st-ic{width:36px;height:36px;border-radius:10px}
+.ab1 .t-stat .st-ic svg{width:18px;height:18px}
+.ab1 .t-stat .st-row{gap:12px}
+@media (max-width:1024px){.ab1{grid-template-areas:"ph ph" "ov ov" "st st"}.ab1 .ab-stats .t-stat{min-height:0}}
+@media (max-width:640px){.ab1{grid-template-areas:"ph" "ov" "st"}.ab1 .t-stat b{font-size:30px}}
+
+/* About page: Vision / Mission icon beside heading */
+.ab-vm .vm-head{display:flex;align-items:center;gap:16px;margin-bottom:14px}
+.ab-vm .vm-head .ab-ic{flex:none}
+.ab-vm .vm-head .vm-t{margin:0}
+/* About page: Vision / Mission boxes - same size, fitted to content */
+.ab-vm .tile{min-height:0}
+@media (min-width:1025px){
+  .ab-vm{grid-template-columns:repeat(2,minmax(0,500px));justify-content:center;align-items:stretch}
+}
+/* About page: Hyderabad Market Position text */
+.ab2 .t-ink[style*="grid-area:h"]{justify-content:flex-start}
+.ab2 .t-ink[style*="grid-area:h"] p{margin:22px 0 0;font-size:22px;line-height:1.6;color:#e6eaf7;max-width:560px}
+@media (max-width:760px){.ab2 .t-ink[style*="grid-area:h"] p{font-size:18px}}
+.ab2 .t-ink[style*="grid-area:h"] .t-k{margin-bottom:0}
+.ab2 .t-ink[style*="grid-area:h"] p{margin-top:22px!important;margin-bottom:auto}
+.ab2 .t-ink[style*="grid-area:h"] p{margin:auto 0!important}
+/* About page: tighter Hyderabad box + side cards */
+.ab2 .t-fact[style*="grid-area:f"]{min-height:0;padding-top:16px;padding-bottom:16px}
+.ab2 .t-ink[style*="grid-area:h"]{padding:28px 36px}
+/* About page: Vision / Mission band (intro line removed) */
+.bento-home .bn-sec.vm-band{background:linear-gradient(180deg,#f2f5fc 0%,#eef2fa 100%);padding:64px 0 72px!important;margin:30px 0 0}
+@media (max-width:760px){.bento-home .bn-sec.vm-band{padding:44px 0 52px!important}}
+/* Solutions page: Contact Us button sits right under the content */
+.sx-body .bn-btn{margin-top:0}
+/* Partners page: filter on the left (heading "Find your path" removed) */
+#paths .bn-head{justify-content:flex-start}
+#paths .bn-head .pt-filter{margin-left:0}
+/* Partners page: less space between the ecosystem hub and the partner filter */
+body:has(#paths) .hub-sec{padding-bottom:36px;margin-bottom:0}
+#paths{padding-top:16px}
+/* Contact page info boxes: icon + heading side by side, list below */
+.ct-info .tile{min-height:0;padding:26px 28px;display:flex;flex-direction:column}
+.ct-info .ci-head{display:flex;align-items:center;gap:14px;margin-bottom:18px}
+.ct-info .ci-head .sv-ic{margin:0;flex:none}
+.ct-info .ci-head h3{margin:0;font-family:var(--head);font-weight:500;font-size:26px;letter-spacing:-.02em;line-height:1.15;color:var(--ink)}
+.ct-info .t-ink .ci-head h3{color:#fff}
+.ct-info .ci-list{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:10px}
+.ct-info .ci-list li,.ct-info .ci-list a{display:flex;align-items:center;gap:10px;font-size:17px;color:#3f4a5e;text-decoration:none}
+.ct-info .t-ink .ci-list li,.ct-info .t-ink .ci-list a{color:#e6eaf7}
+.ct-info .ci-list a:hover span{text-decoration:underline}
+.ct-info .ci-list .li-ic{width:18px;height:18px;flex:none;fill:none;stroke:var(--blue);stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.ct-info .ci-list svg.flag{width:24px;height:16px;flex:none;border-radius:2px;box-shadow:0 0 0 1px rgba(255,255,255,.25)}
+.ct-info .ci-list svg.flag,.ct-info .ci-list svg.flag *{stroke:none;stroke-width:0}
+.ct-info .ci-list svg.flag circle{stroke:#000080;stroke-width:.7}
+@media (max-width:760px){.ct-info .ci-head h3{font-size:22px}}
+/* Contact form: response-time note under the Send Message button */
+.ct-form .ct-resp{margin:14px 0 0;font-size:14.5px;color:var(--muted,#5b6475)}
+/* Contact page: yellow heading icons */
+.ct-info .ci-head .sv-ic{background:#0b1430;color:#fcd435}
+.ct-info .t-ink .ci-head .sv-ic{background:rgba(255,255,255,.1);color:#fcd435}
+.ct-info .ci-head .sv-ic svg{stroke:#fcd435}
+/* Become a Partner popup: dropdown matches the other fields */
+.jv-box .fld select{border-bottom-color:#d6d9e0;background-color:transparent;padding-right:24px;cursor:pointer}
+.jv-box .fld select.err{border-bottom-color:#d93636}
+/* Solutions page: each bullet on one line (desktop) */
+@media (min-width:1025px){
+  .sx-cols{grid-template-columns:max-content 1fr}
+  .sx-cols .sl-ticks li{white-space:nowrap}
+}
+/* Solutions page: +/- accordion on mobile */
+.sx-acc{display:none}
+@media (max-width:760px){
+  .sx-tabs{display:none}
+  .sx-panels{background:transparent;border-radius:0;min-height:0;overflow:visible;display:flex;flex-direction:column;gap:10px}
+  .sx-acc{display:grid;grid-template-columns:30px 1fr 34px;align-items:center;gap:10px;width:100%;padding:16px 16px 16px 18px;border:0;border-radius:16px;background:#f4f5f7;text-align:left;cursor:pointer;font:inherit;scroll-margin-top:90px}
+  .sx-acc.on{background:var(--ink);border-radius:16px 16px 0 0}
+  .sx-acc.on .sx-tt b{color:#fff}.sx-acc.on .sx-tt small{color:#aab2c9}.sx-acc.on .sx-n{color:var(--gold)}
+  .sx-acc i{position:relative;width:34px;height:34px;border-radius:50%;background:#fcd435;flex:none}
+  .sx-acc i::before,.sx-acc i::after{content:"";position:absolute;left:50%;top:50%;width:13px;height:2px;margin:-1px 0 0 -6.5px;background:#0b1430;border-radius:2px;transition:transform .25s}
+  .sx-acc i::after{transform:rotate(90deg)}
+  .sx-acc.on i::after{transform:rotate(0)}
+  .sx-panels .sx-panel,.sx-panels .sx-panel.on{display:none}
+  .sx-panels .sx-panel.acc-open{display:flex;background:#f4f5f7;border-radius:0 0 16px 16px;overflow:hidden;margin-top:-10px;animation:thfade .4s}
+  .sx-panel.acc-open .sx-body h2{display:none}
+  .sx-panel.acc-open .sx-ph{border-radius:0}
+}
+/* Homepage mobile: less space between the solutions cards and Campus services */
+@media (max-width:640px){
+  .bento-home .hl-blue{padding-bottom:24px;margin-bottom:0}
+  .bento-home .hl-blue + .bn-sec{padding-top:20px}
+}
+/* Homepage mobile: hide the partner-category hub graphic */
+@media (max-width:760px){.fs-home .hub{display:none}}
+/* Homepage mobile: Why Hyderabad first, then the Campus services heading and list */
+@media (max-width:760px){
+  .bn-sec .wrap:has(> .b2){display:flex;flex-direction:column}
+  .wrap > .b2{display:contents}
+  .wrap:has(> .b2) > .t-hyd,.wrap:has(> .b2) .b2 > .t-hyd{order:1;margin-bottom:36px}
+  .wrap:has(> .b2) > .bn-head{order:2}
+  .wrap:has(> .b2) .b2 > .hm-acc{order:3}
+}
